@@ -41,9 +41,12 @@ namespace AcademiaCodeSV.Api.Migrations
 
                     b.Property<string>("Titulo")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("InstructorId");
 
                     b.ToTable("Cursos");
                 });
@@ -58,11 +61,13 @@ namespace AcademiaCodeSV.Api.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
 
                     b.HasKey("Id");
 
@@ -111,27 +116,40 @@ namespace AcademiaCodeSV.Api.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Instructores");
                 });
 
+            modelBuilder.Entity("AcademiaCodeSV.Api.Models.Curso", b =>
+                {
+                    b.HasOne("AcademiaCodeSV.Api.Models.Instructor", "Instructor")
+                        .WithMany("Cursos")
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Instructor");
+                });
+
             modelBuilder.Entity("AcademiaCodeSV.Api.Models.Inscripcion", b =>
                 {
                     b.HasOne("AcademiaCodeSV.Api.Models.Curso", "Curso")
-                        .WithMany()
+                        .WithMany("Inscripciones")
                         .HasForeignKey("CursoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("AcademiaCodeSV.Api.Models.Estudiante", "Estudiante")
-                        .WithMany()
+                        .WithMany("Inscripciones")
                         .HasForeignKey("EstudianteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -139,6 +157,21 @@ namespace AcademiaCodeSV.Api.Migrations
                     b.Navigation("Curso");
 
                     b.Navigation("Estudiante");
+                });
+
+            modelBuilder.Entity("AcademiaCodeSV.Api.Models.Curso", b =>
+                {
+                    b.Navigation("Inscripciones");
+                });
+
+            modelBuilder.Entity("AcademiaCodeSV.Api.Models.Estudiante", b =>
+                {
+                    b.Navigation("Inscripciones");
+                });
+
+            modelBuilder.Entity("AcademiaCodeSV.Api.Models.Instructor", b =>
+                {
+                    b.Navigation("Cursos");
                 });
 #pragma warning restore 612, 618
         }
