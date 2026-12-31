@@ -1,0 +1,6 @@
+@AcademiaCodeSV.Api_HostAddress = http://localhost:5143
+
+GET {{AcademiaCodeSV.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

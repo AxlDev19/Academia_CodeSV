@@ -1,0 +1,91 @@
+
+# ==========================================
+# Visual Studio
+# ==========================================
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# ==========================================
+# Compilación y archivos temporales
+# ==========================================
+
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+[Ll]ogs/
+
+*.pdb
+*.mdb
+*.cache
+*.tmp
+*.temp
+*.log
+
+# ==========================================
+# NuGet
+# ==========================================
+
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+
+# ==========================================
+# Visual Studio Code
+# ==========================================
+
+.vscode/
+
+# ==========================================
+# Archivos de configuración local
+# ==========================================
+
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Sistemas operativos
+# ==========================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ==========================================
+# Cobertura de pruebas
+# ==========================================
+
+coverage/
+TestResults/
+*.coverage
+*.coveragexml
+
+# ==========================================
+# Otros archivos
+# ==========================================
+
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
