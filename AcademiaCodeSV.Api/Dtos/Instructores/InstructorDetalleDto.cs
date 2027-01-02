@@ -1,5 +1,4 @@
 ﻿using AcademiaCodeSV.Api.Dtos.Cursos;
-using System.ComponentModel.DataAnnotations;
 
 namespace AcademiaCodeSV.Api.Dtos.Instructores;
 

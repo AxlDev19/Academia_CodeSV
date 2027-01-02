@@ -4,7 +4,7 @@ namespace AcademiaCodeSV.Api.Dtos.Cursos;
 
 public record CursoDetalleDto(
     int Id,
-    string Nombre,
+    string Titulo,
     Nivel Nivel,
     int CupoMaximo,
     int InscritosActivos,

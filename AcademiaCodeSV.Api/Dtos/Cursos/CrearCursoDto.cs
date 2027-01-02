@@ -7,8 +7,7 @@ public record CrearCursoDto(
     [Required, MaxLength(100)]
     string Titulo,
     Nivel Nivel,
-    [Required, Range(1, 50)]
+    [Range(1, 50)]
     int CupoMaximo,
-    [Required]
     int InstructorId
 );

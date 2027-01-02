@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace AcademiaCodeSV.Api.Dtos.Instructores;
+﻿namespace AcademiaCodeSV.Api.Dtos.Instructores;
 
 public record InstructorDto(    
     int Id,
